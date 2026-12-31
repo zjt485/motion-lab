@@ -1,0 +1,9 @@
+out/
+*.rgb
+film
+spin
+*.temp.mp4
+*.png
+*.mp4
+transcription.srt
+voice.md
