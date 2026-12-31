@@ -10,7 +10,7 @@
 
 > $science-video 做一条 50 秒的科普短片，讲清为什么高铁转弯时轨道要向内倾斜。用受力示意和乘客视角解释，标明简化条件。先做静音版，交付 MP4 和可编辑项目。
 
-没有 Codex 也可运行示例和编辑项目。命令行生成的默认草稿只显示动态文字。新题目的原理图、脚本和语义分镜由编程助手或人完成。未内置语音合成、转写、音效下载或平台发布。
+没有 Codex 也可运行示例和编辑项目。命令行生成的默认草稿只显示动态文字。新题目的原理图、脚本和语义分镜由编程助手或人完成。月相示例可选 MiniMax 配音。未内置转写、音效下载或平台发布。
 
 ## 快速开始
 
@@ -50,6 +50,6 @@ check 生成 out/timeline.json。起点为第一条字幕开始，终点为末�
 
 ## MiniMax 月相配音
 
-[打开 Actions](../../actions/workflows/minimax.yml)，选择 Run workflow，默认 male-qn-daxuesheng（青年大学生），另可选青涩青年、精英青年。使用中国站的 Actions 仓库密钥 MINIMAX_API_KEY。每次按六条示例字幕分别调用 speech-2.8-hd，消耗账号额度。首次添加或修改该工作流文件到 main 也会触发一次。生成的月相成片在运行页面的 Artifacts 下保留一天，公开仓库的产物可被他人下载，请勿填入私人内容。
+[打开 Actions](../../actions/workflows/minimax.yml)，选择 Run workflow，默认 male-qn-daxuesheng（青年大学生），另可选青涩青年、精英青年。使用中国站的 Actions 仓库密钥 MINIMAX_API_KEY。每次按六条示例字幕分别调用 speech-2.8-hd，消耗账号额度。仅手动触发。错误码 1008 表示账户余额不足，补足后再运行。生成的月相成片在运行页面的 Artifacts 下保留一天，公开仓库的产物可被他人下载，请勿填入私人内容。
 
 脚本根据每段配音的实际长度重建字幕。离线验证可以运行 node minimax.mjs --mock 和 node build.mjs projects/minimax-moon render voice.wav，模拟音为测试单音。输出会覆盖 projects/minimax-moon 下的同名文件。

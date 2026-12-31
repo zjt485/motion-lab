@@ -6,9 +6,6 @@ on:
         type: choice
         description: MiniMax voice
         options: [male-qn-daxuesheng, male-qn-qingse, male-qn-jingying]
-  push:
-    branches: [main]
-    paths: [.github/workflows/minimax.yml]
 permissions:
   contents: read
 jobs:

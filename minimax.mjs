@@ -23,6 +23,7 @@ async function speak(text){
  if(!res.ok)throw Error('MiniMax HTTP '+res.status)
  const {data,base_resp}=await res.json()
  const code=Number(base_resp?.status_code)
+ if(code===1008) throw Error("MiniMax 1008 账户余额不足，请检查 API Key 所属空间的余额和语音额度")
  if(code!==0 || !data?.audio)throw Error('MiniMax 请求失败，状态码 '+code+'。请检查中国站 API Key、语音权限和余额。')
  return Buffer.from(data.audio,'hex')
 }
