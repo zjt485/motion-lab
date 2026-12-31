@@ -1,0 +1,1 @@
+{"private":true,"name":"motion-lab","scripts":{"demo":"node build.mjs examples/moon","new":"node new.mjs","test":"node --test tests/*.test.mjs"},"dependencies":{"playwright-core":"1.66.1"}}

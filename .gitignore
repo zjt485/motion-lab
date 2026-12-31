@@ -1,0 +1,7 @@
+out/
+node_modules/
+projects/
+.env*
+*.wav
+*.mp3
+*.mp4
