@@ -1,0 +1,7 @@
+node_modules/
+out/
+*.log
+*.srt
+*.mp4
+*.wav
+voice.md
