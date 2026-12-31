@@ -1,0 +1,34 @@
+name: MiniMax Moon
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        type: choice
+        description: MiniMax voice
+        options: [male-qn-daxuesheng, male-qn-qingse, male-qn-jingying]
+  push:
+    branches: [main]
+    paths: [.github/workflows/minimax.yml]
+permissions:
+  contents: read
+jobs:
+  moon:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg fonts-noto-cjk
+      - run: npm ci --ignore-scripts && npx playwright-core install chromium
+      - run: node minimax.mjs
+        env:
+          MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
+          VOICE: ${{ inputs.voice }}
+      - run: node build.mjs projects/minimax-moon render voice.wav
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moon
+          retention-days: 1
+          path: projects/minimax-moon/out/narrated.mp4
