@@ -47,3 +47,9 @@ node build.mjs projects/orbit render voice.wav
 check 生成 out/timeline.json。起点为第一条字幕开始，终点为末条结束，间隙归前一镜。preview 生成每镜首中尾 JPG。render 覆盖同名输出，生成每镜 shot.mp4 和静音 final.mp4。带录音时另存 narrated.mp4，按首条字幕起点裁去录音前段，短则补静音，长则截断。请人工复听。仅运行可信项目，art.js 会在浏览器内执行。
 
 [工作流调研与参考项目](docs/research.md) 记录早期 3:4 原型，当前版本以本页为准。
+
+## MiniMax 月相配音
+
+[打开 Actions](../../actions/workflows/minimax.yml)，选择 Run workflow，默认 male-qn-daxuesheng（青年大学生），另可选青涩青年、精英青年。使用中国站的 Actions 仓库密钥 MINIMAX_API_KEY。每次按六条示例字幕分别调用 speech-2.8-hd，消耗账号额度。首次添加或修改该工作流文件到 main 也会触发一次。生成的月相成片在运行页面的 Artifacts 下保留一天，公开仓库的产物可被他人下载，请勿填入私人内容。
+
+脚本根据每段配音的实际长度重建字幕。离线验证可以运行 node minimax.mjs --mock 和 node build.mjs projects/minimax-moon render voice.wav，模拟音为测试单音。输出会覆盖 projects/minimax-moon 下的同名文件。
